@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="SterlingFx Markets demo trading workspace.">
+  <title>SterlingFx Markets</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#"><span class="brand-icon">SFX</span><span>STERLINGFX<small>MARKETS</small></span></a>
+      <p class="side-label">WORKSPACE</p>
+      <nav><a class="nav active" href="#overview">▦ &nbsp; Overview</a><a class="nav" href="#markets">⌁ &nbsp;
+          Markets</a><a class="nav" href="#trade">⇄ &nbsp; Trade</a><a class="nav" href="#portfolio">▤ &nbsp;
+          Portfolio</a><a class="nav" href="#activity">◷ &nbsp; Activity</a></nav>
+      <div class="side-bottom">
+        <div class="help"><b>Demo environment</b>
+          <p>Virtual funds only. No real transactions are processed.</p>
+        </div>
+        <div class="user-mini"><span class="avatar" id="avatar">G</span><span><b id="sideName">Guest trader</b><small
+              id="sideEmail">Not signed in</small></span></div>
+      </div>
+    </aside>
+    <main class="main" id="overview">
+      <header class="topbar"><button class="menu" id="menuBtn">☰</button><span class="crumb">Workspace / Overview</span>
+        <div class="top-right"><span class="live-dot">● Demo mode</span><button class="outline-btn" id="authBtn">Sign
+            in</button></div>
+      </header>
+      <section class="welcome">
+        <div>
+          <p class="eyebrow">YOUR MARKETS AT A GLANCE</p>
+          <h1>Welcome to SterlingFx <span>✦</span></h1>
+          <p class="muted">Explore markets and practise with virtual funds.</p>
+        </div>
+        <div class="mode">ACCOUNT MODE <b>DEMO</b></div>
+      </section>
+      <div class="warning"><b>i</b><span><strong>Demo only:</strong> Market prices are illustrative sample data. Orders
+          use virtual credits and do not connect to any exchange or broker. Real trading is not available.</span></div>
+      <section class="stats">
+        <article class="stat balance"><label>DEMO CASH BALANCE</label>
+          <h2 id="cashBalance">$10,000.00</h2><small>Virtual starting credit: $10,000</small>
+        </article>
+        <article class="stat"><label>PORTFOLIO VALUE</label>
+          <h2 id="portfolioValue">$0.00</h2><small>Based on sample prices</small>
+        </article>
+        <article class="stat"><label>OPEN ASSETS</label>
+          <h2 id="openAssets">0</h2><small>Demo holdings</small>
+        </article>
+      </section>
+      <section class="performance-section panel" id="performanceChart">
+
+  <div class="panel-head">
+
+    <div>
+
+      <p class="eyebrow">MARKET PERFORMANCE</p>
+
+      <h3>Bitcoin (BTC/USD)</h3>
+
+      <small>Illustrative sample price history</small>
+
+    </div>
+
+    <span class="tag">BTC / USD</span>
+
+  </div>
+
+  <div class="chart-summary">
+
+    <div>
+
+      <h2>$67,420.50</h2>
+
+      <span class="positive">+2.41% (sample change)</span>
+
+    </div>
+
+    <div class="chart-periods">
+
+    <button class="chart-period active" data-period="1D">1D</button>
+
+    <button class="chart-period" data-period="1W">1W</button>
+
+    <button class="chart-period" data-period="1M">1M</button>
+
+    <button class="chart-period" data-period="1Y">1Y</button>
+
+</div>
+
+  </div>
+
+  <div class="chart-container">
+
+    <svg viewBox="0 0 800 230"
+
+         preserveAspectRatio="none"
+
+         role="img"
+
+         aria-label="Illustrative Bitcoin price chart">
+
+      <defs>
+
+        <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
+
+          <stop offset="0%" stop-color="#d7b56d" stop-opacity=".30"/>
+
+          <stop offset="100%" stop-color="#d7b56d" stop-opacity="0"/>
+
+        </linearGradient>
+
+      </defs>
+
+      <path d="M0 175 L60 155 L120 165 L180 120 L240 140 L300 95 L360 115 L420 75 L480 100 L540 60 L600 85 L660 45 L720 65 L800 25 L800 230 L0 230 Z"
+
+            fill="url(#chartFill)"/>
+
+      <path d="M0 175 L60 155 L120 165 L180 120 L240 140 L300 95 L360 115 L420 75 L480 100 L540 60 L600 85 L660 45 L720 65 L800 25"
+
+            fill="none"
+
+            stroke="#c49a48"
+
+            stroke-width="4"
+
+            stroke-linecap="round"
+
+            stroke-linejoin="round"/>
+
+    </svg>
+
+  </div>
+
+  <p class="chart-note">Illustrative chart — not live exchange data.</p>
+
+</section>
+      <section class="columns">
+        <article class="panel" id="markets">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">EXPLORE ASSETS</p>
+              <h3>Markets</h3>
+            </div><span class="tag">MIXED MARKET DATA</span>
+          </div>
+          <div class="filters" id="filters"><button class="filter active" data-filter="All">All</button><button
+              class="filter" data-filter="Crypto">Crypto</button><button class="filter"
+              data-filter="Forex">Forex</button><button class="filter" data-filter="Commodities">Gold</button><button
+              class="filter" data-filter="Stocks">Stocks</button></div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>ASSET</th>
+                  <th>PRICE (USD)</th>
+                  <th>24H*</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="marketRows">
+                <tr>
+                  <td colspan="4">Loading markets…</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="market-status" id="marketStatus">
+    Connecting to live market data...
+</p>
+          <p class="footnote">Crypto prices are sourced from CoinGecko.</p>
+        </article>
+        <article class="panel" id="trade">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">SIMULATED EXECUTION</p>
+              <h3>Place a demo order</h3>
+            </div><span class="tag gold">VIRTUAL</span>
+          </div>
+          <div class="switch"><button class="side active" data-side="BUY">Buy</button><button class="side"
+              data-side="SELL">Sell</button></div>
+          <form id="orderForm"><label for="symbol">Market</label><select id="symbol" required></select><label
+              for="notional">Trade amount (USD)</label>
+            <div class="input-money"><span>$</span><input id="notional" type="number" min="1" max="1000000" step=".01"
+                value="250" required></div>
+            <div class="estimate"><span>Estimated quantity</span><b id="estimate">—</b></div><button class="primary"
+              type="submit" id="orderSubmit">Simulate buy order →</button>
+            <p class="micro">A simplified demo model. No fees, spreads or slippage are included.</p>
+            <div id="orderMessage" class="message" role="status"></div>
+          </form>
+        </article>
+      </section>
+      <section class="panel lower" id="portfolio">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">YOUR DEMO ACCOUNT</p>
+            <h3>Portfolio positions</h3>
+          </div><span class="tag" id="positionCount">0 positions</span>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>ASSET</th>
+                <th>QUANTITY</th>
+                <th>AVERAGE ENTRY</th>
+                <th>SAMPLE VALUE</th>
+              </tr>
+            </thead>
+            <tbody id="positionsRows">
+              <tr>
+                <td colspan="4" class="empty">Sign in to view your demo portfolio.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="panel lower" id="activity">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">ACCOUNT RECORD</p>
+            <h3>Recent activity</h3>
+          </div><span class="tag">LAST 100 ORDERS</span>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>DATE</th>
+                <th>MARKET</th>
+                <th>SIDE</th>
+                <th>AMOUNT</th>
+                <th>STATUS</th>
+              </tr>
+            </thead>
+            <tbody id="activityRows">
+              <tr>
+                <td colspan="5" class="empty">Sign in to view activity.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <footer>© 2026 SterlingFx Markets · live broker</footer>
+    </main>
+  </div>
+
+  <div class="modal hidden" id="authModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card"><button class="close" id="closeModal" aria-label="Close">×</button>
+      <div class="brand modal-brand"><span class="brand-icon">SFX</span><span>STERLINGFX<small>MARKETS</small></span>
+      </div>
+      <p class="eyebrow">DEMO ACCOUNT</p>
+      <h2 id="modalTitle">Welcome back</h2>
+      <p class="muted" id="modalSub">Sign in to access your demo portfolio.</p>
+      <div class="auth-tabs"><button class="auth-tab active" data-auth="login">Sign in</button><button class="auth-tab"
+          data-auth="register">Create account</button></div>
+      <form id="authForm">
+        <div id="nameField" class="hidden"><label for="fullName">Full name</label><input id="fullName" maxlength="80"
+            placeholder="Your name"></div><label for="email">Email address</label><input id="email" type="email"
+          autocomplete="email" required placeholder="you@example.com"><label for="password">Password</label><input
+          id="password" type="password" minlength="10" autocomplete="current-password" required
+          placeholder="At least 10 characters">
+        <p class="micro">Use a unique demo password. Do not reuse your banking or email password.</p><button
+          class="primary full" id="authSubmit">Sign in →</button>
+        <div class="message" id="authMessage" role="status"></div>
+      </form>
+    </div>
+  </div>
+  <script src="js/app.js"></script>
+</body>
+
+</html>

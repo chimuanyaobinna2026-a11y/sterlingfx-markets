@@ -1,0 +1,247 @@
+/* STERLINGFX MARKETS - DASHBOARD REDESIGN */
+
+:root {
+  --navy: #101b2d;
+  --navy-light: #192b45;
+  --gold: #d7b56d;
+  --page-bg: #f3f6fb;
+  --card-bg: #ffffff;
+  --text-main: #17243a;
+  --text-muted: #8290a5;
+  --border: #e5eaf1;
+}
+
+body {
+  background: var(--page-bg);
+  color: var(--text-main);
+  font-family: "DM Sans", sans-serif;
+}
+
+.main {
+  background: var(--page-bg);
+  min-height: 100vh;
+  padding: 28px;
+}
+
+.welcome h1 {
+  color: var(--navy);
+  font-size: 30px;
+  font-weight: 750;
+  letter-spacing: -1px;
+}
+
+.welcome p {
+  color: var(--text-muted);
+}
+
+.stats {
+  gap: 18px;
+  margin-top: 24px;
+}
+
+.stat {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 5px 20px rgba(16, 27, 45, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(16, 27, 45, 0.08);
+}
+
+.stat label {
+  color: var(--text-muted);
+  font-size: 11px;
+  letter-spacing: 1.2px;
+  font-weight: 700;
+}
+
+.stat h2 {
+  color: var(--navy);
+  font-size: 28px;
+  margin-top: 12px;
+  font-weight: 750;
+}
+
+.panel {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 5px 20px rgba(16, 27, 45, 0.04);
+}
+
+.panel h3 {
+  color: var(--navy);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.panel-head {
+  padding-bottom: 16px;
+}
+
+.tag {
+  background: #f4efe3;
+  color: #9b793b;
+  border-radius: 20px;
+  padding: 6px 12px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+button {
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  filter: brightness(1.08);
+}
+
+input,
+select {
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  padding: 11px;
+}
+
+.warning {
+  border-radius: 12px;
+}
+
+@media (max-width: 768px) {
+  .main {
+    padding: 18px 14px;
+  }
+
+  .welcome h1 {
+    font-size: 24px;
+  }
+
+  .stats {
+    gap: 12px;
+  }
+
+  .stat {
+    padding: 17px;
+  }
+
+  .stat h2 {
+    font-size: 22px;
+  }
+}
+/* BITCOIN PERFORMANCE CHART */
+
+.performance-section {
+  margin: 22px 0;
+  padding: 25px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.performance-section .panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.performance-section .eyebrow {
+  color: #8290a5;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+}
+
+.performance-section h3 {
+  font-size: 21px;
+  margin-bottom: 6px;
+}
+
+.performance-section small {
+  color: #8290a5;
+}
+
+.chart-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 24px 0 15px;
+}
+
+.chart-summary h2 {
+  color: #17243a;
+  font-size: 30px;
+  margin-bottom: 7px;
+}
+
+.positive {
+  color: #15966b;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.chart-period {
+  background: #f4efe3;
+  color: #9b793b;
+  padding: 8px 17px;
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+.chart-container {
+  width: 100%;
+  height: 230px;
+  overflow: hidden;
+}
+
+.chart-container svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.chart-note {
+  color: #8290a5;
+  font-size: 11px;
+  margin-top: 12px;
+}
+
+@media (max-width: 600px) {
+  .performance-section {
+    padding: 17px;
+  }
+
+  .chart-summary h2 {
+    font-size: 24px;
+  }
+
+  .chart-container {
+    height: 170px;
+  }
+}
+/* CHART SUMMARY ALIGNMENT FIX */
+
+.chart-summary {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.chart-summary > div {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+}
+
+.chart-period {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-self: flex-start;
+}
